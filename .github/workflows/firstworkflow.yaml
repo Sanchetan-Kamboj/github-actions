@@ -1,0 +1,17 @@
+name:first-workflow
+on:push
+
+jobs:
+    validate-file:
+    runs-on:Ubuntu-latest
+
+    steps:
+     -name:validate-htmlfile
+      run: test -f index.html
+
+       -name:validate-jsfile
+        run: test -f script.js
+
+         -name:Sayhello
+          run: echo "Hello World!"
+ 
