@@ -1,17 +1,19 @@
-name:first-workflow
-on:push
+name: first-workflow
+on: push
 
 jobs:
-    validate-file:
-    runs-on:Ubuntu-latest
+  validate-file:
+    runs-on: ubuntu-latest
 
     steps:
-     -name:validate-htmlfile
-      run: test -f index.html
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-       -name:validate-jsfile
+      - name: validate-htmlfile
+        run: test -f index.html
+
+      - name: validate-jsfile
         run: test -f script.js
 
-         -name:Sayhello
-          run: echo "Hello World!"
- 
+      - name: Sayhello
+        run: echo "Hello World!"
